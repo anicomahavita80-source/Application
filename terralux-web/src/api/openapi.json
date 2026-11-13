@@ -1,0 +1,375 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "TerraLux AI API",
+    "version": "1.0.0",
+    "description": "API agro-climatique de recommandation de cultures et résilience territoriale"
+  },
+  "paths": {
+    "/v1/parcel/recommendations": {
+      "post": {
+        "summary": "Obtenir les recommandations de cultures pour une parcelle",
+        "operationId": "getParcelRecommendations",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommandationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Recommandations obtenues",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReponseRecommandations"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Coordonnées invalides"
+          },
+          "500": {
+            "description": "Erreur serveur"
+          }
+        }
+      }
+    },
+    "/v1/location/history": {
+      "get": {
+        "summary": "Historique climatique NASA POWER et événements passés",
+        "operationId": "getLocationHistory",
+        "parameters": [
+          { "name": "lat", "in": "query", "required": true, "schema": { "type": "number" } },
+          { "name": "lon", "in": "query", "required": true, "schema": { "type": "number" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Historique climatique",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoriqueClimatique"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/location/forecast": {
+      "get": {
+        "summary": "Prévision saisonnière avec intervalles d'incertitude",
+        "operationId": "getLocationForecast",
+        "parameters": [
+          { "name": "lat", "in": "query", "required": true, "schema": { "type": "number" } },
+          { "name": "lon", "in": "query", "required": true, "schema": { "type": "number" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Prévisions avec incertitude",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrevisionSaisonniere"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/plants/{id}": {
+      "get": {
+        "summary": "Détails agronomiques d'une plante",
+        "operationId": "getPlantById",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fiche plante",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanteDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/alerts": {
+      "get": {
+        "summary": "Alertes agricoles et climatiques en vigueur",
+        "operationId": "getAlerts",
+        "responses": {
+          "200": {
+            "description": "Liste des alertes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlerteAgricole"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/environmental/indicators": {
+      "get": {
+        "summary": "Indicateurs écologiques et état des sols",
+        "operationId": "getEnvironmentalIndicators",
+        "responses": {
+          "200": {
+            "description": "Indicateurs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IndicateursEnvironnement"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/state/risk-map": {
+      "get": {
+        "summary": "Données territoriales et carte des risques de résilience",
+        "operationId": "getStateRiskMap",
+        "responses": {
+          "200": {
+            "description": "Carte des risques",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarteRisquesEtat"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "RecommandationRequest": {
+        "type": "object",
+        "required": ["lat", "lon"],
+        "properties": {
+          "lat": { "type": "number" },
+          "lon": { "type": "number" },
+          "avecPhoto": { "type": "boolean" },
+          "polygone": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": { "type": "number" }
+            }
+          }
+        }
+      },
+      "Reco": {
+        "type": "object",
+        "required": ["plante_id", "nom", "pourquoi", "confiance", "sources_utilisees", "statut_validation"],
+        "properties": {
+          "plante_id": { "type": "string" },
+          "nom": { "type": "string" },
+          "nomScientifique": { "type": "string" },
+          "nomMalgache": { "type": "string" },
+          "pourquoi": { "type": "string" },
+          "confiance": { "type": "number" },
+          "sources_utilisees": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "statut_validation": {
+            "type": "string",
+            "enum": ["valide", "non_valide"]
+          },
+          "categorie": { "type": "string" },
+          "cycleJours": { "type": "number" },
+          "besoinEauMm": { "type": "string" },
+          "maladiesPotentielles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "nom": { "type": "string" },
+                "risque": { "type": "string" },
+                "avertissement": { "type": "string" },
+                "recommandation": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "ReponseRecommandations": {
+        "type": "object",
+        "required": ["degrade", "recommandations"],
+        "properties": {
+          "degrade": { "type": "boolean" },
+          "sansPhoto": { "type": "boolean" },
+          "recommandations": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Reco" }
+          },
+          "solInfo": {
+            "type": "object",
+            "properties": {
+              "ph": { "type": "number" },
+              "carboneOrganique": { "type": "string" },
+              "texture": { "type": "string" },
+              "azote": { "type": "string" }
+            }
+          }
+        }
+      },
+      "PlanteDetail": {
+        "type": "object",
+        "required": ["id", "nom", "nomScientifique", "statut_validation"],
+        "properties": {
+          "id": { "type": "string" },
+          "nom": { "type": "string" },
+          "nomScientifique": { "type": "string" },
+          "nomMalgache": { "type": "string" },
+          "famille": { "type": "string" },
+          "statut_validation": { "type": "string", "enum": ["valide", "non_valide"] },
+          "pourquoiPlanter": { "type": "string" },
+          "ceQuelleApprecie": { "type": "array", "items": { "type": "string" } },
+          "sesSensibilites": { "type": "array", "items": { "type": "string" } },
+          "climatOptimal": { "type": "string" },
+          "rendementMoyen": { "type": "string" },
+          "expertValidateur": { "type": "string" },
+          "dateValidation": { "type": "string" }
+        }
+      },
+      "HistoriqueClimatique": {
+        "type": "object",
+        "required": ["points", "evenements"],
+        "properties": {
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": { "type": "string" },
+                "pluieMm": { "type": "number" },
+                "temperature": { "type": "number" },
+                "ndvi": { "type": "number" }
+              }
+            }
+          },
+          "evenements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": { "type": "string" },
+                "date": { "type": "string" },
+                "description": { "type": "string" },
+                "source": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "PrevisionSaisonniere": {
+        "type": "object",
+        "required": ["series"],
+        "properties": {
+          "description": { "type": "string" },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "mois": { "type": "string" },
+                "pluieMin": { "type": "number" },
+                "pluieMediane": { "type": "number" },
+                "pluieMax": { "type": "number" },
+                "tempMin": { "type": "number" },
+                "tempMediane": { "type": "number" },
+                "tempMax": { "type": "number" }
+              }
+            }
+          }
+        }
+      },
+      "AlerteAgricole": {
+        "type": "object",
+        "required": ["id", "type", "titre", "description", "date", "source", "severite"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string", "enum": ["semis", "secheresse", "cyclone", "maladie"] },
+          "titre": { "type": "string" },
+          "description": { "type": "string" },
+          "date": { "type": "string" },
+          "source": { "type": "string" },
+          "severite": { "type": "string", "enum": ["info", "vigilance", "alerte"] },
+          "conseilAction": { "type": "string" }
+        }
+      },
+      "IndicateursEnvironnement": {
+        "type": "object",
+        "required": ["zones"],
+        "properties": {
+          "carboneStockeTotal": { "type": "string" },
+          "reservesHydriquesPct": { "type": "number" },
+          "vegetationSainePct": { "type": "number" },
+          "zones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "region": { "type": "string" },
+                "phMoyen": { "type": "number" },
+                "carboneTonnesHa": { "type": "number" },
+                "humiditeSolPct": { "type": "number" },
+                "stressNdvi": { "type": "string" },
+                "foyersActifs": { "type": "number" }
+              }
+            }
+          }
+        }
+      },
+      "CarteRisquesEtat": {
+        "type": "object",
+        "required": ["regions"],
+        "properties": {
+          "dateMiseAJour": { "type": "string" },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": { "type": "string" },
+                "nom": { "type": "string" },
+                "niveauRisque": { "type": "string", "enum": ["faible", "modere", "eleve", "critique"] },
+                "indiceResilience": { "type": "number" },
+                "populationAgricole": { "type": "number" },
+                "prioriteIntervention": { "type": "string" },
+                "coordonnees": {
+                  "type": "array",
+                  "items": { "type": "number" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

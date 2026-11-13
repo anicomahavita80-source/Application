@@ -1,0 +1,11 @@
+{
+  "name": "terralux-ai-root",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm --prefix terralux-web run dev",
+    "build": "npm --prefix terralux-web run build",
+    "test": "npm --prefix terralux-web test",
+    "typecheck": "npm --prefix terralux-web run typecheck"
+  }
+}

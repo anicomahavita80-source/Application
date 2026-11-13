@@ -1,0 +1,18 @@
+# Dependency directories
+node_modules/
+terralux-web/node_modules/
+
+# Build artifacts
+dist/
+terralux-web/dist/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+terralux-web/.env
+terralux-web/.env.local
+terralux-web/.env.*.local
+
+# Logs
+*.log
