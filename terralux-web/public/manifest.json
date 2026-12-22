@@ -1,0 +1,32 @@
+﻿{
+  "short_name": "TerraLux-IA",
+  "name": "TerraLux-IA - Innovation • Intelligence • Développement Durable",
+  "description": "Plateforme mondiale d'intelligence agro-climatique, surveillance satellitaire et résilience des parcelles.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070d19",
+  "theme_color": "#070d19",
+  "categories": ["agriculture", "productivity", "business", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}

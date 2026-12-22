@@ -1,0 +1,171 @@
+.parcelles-container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  color: #ffffff;
+}
+
+.parcelles-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.parcelles-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.btn-add-parcel {
+  background: #2ee59d;
+  color: #051a11;
+  border: none;
+  border-radius: 20px;
+  padding: 0.55rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-add-parcel:hover {
+  background: #25d38a;
+  box-shadow: 0 4px 15px rgba(46, 229, 157, 0.35);
+  transform: translateY(-1px);
+}
+
+.parcelles-alert-success {
+  background: rgba(46, 229, 157, 0.15);
+  border: 1px solid rgba(46, 229, 157, 0.3);
+  color: #2ee59d;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+}
+
+.parcelles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.parcelle-card {
+  background: #111C28;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.parcelle-card:hover {
+  background: #152434;
+  border-color: rgba(46, 229, 157, 0.3);
+  transform: translateY(-1px);
+}
+
+.parcelle-card.active {
+  border-color: #2ee59d;
+  background: #132432;
+  box-shadow: 0 0 15px rgba(46, 229, 157, 0.15);
+}
+
+.parcelle-main-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.parcelle-name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.parcelle-location {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-family: monospace;
+}
+
+.parcelle-status-pill {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.parcelle-detail-drawer {
+  background: #111C28;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.drawer-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+.btn-delete-parcel {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-delete-parcel:hover {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.drawer-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.d-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.d-val {
+  font-size: 0.95rem;
+  color: #ffffff;
+  font-weight: 500;
+}

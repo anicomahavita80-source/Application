@@ -1,0 +1,252 @@
+.parcel-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 12, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+}
+
+.parcel-modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #0B131C;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.75rem;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+}
+
+.parcel-close-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 1.15rem;
+  cursor: pointer;
+  padding: 0.35rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.parcel-close-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.parcel-modal-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.header-step-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.parcel-modal-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.parcel-step-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.parcel-step-bar {
+  width: 100%;
+  height: 4px;
+  background: #1B2A3A;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.parcel-step-fill {
+  height: 100%;
+  background: #2ee59d;
+  box-shadow: 0 0 8px #2ee59d;
+}
+
+.parcel-section-card {
+  background: #111C28;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.parcel-section-title {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.parcel-map-preview-box {
+  width: 100%;
+  height: 140px;
+  background: radial-gradient(circle at center, #132736 0%, #0A121A 100%);
+  border: 1px solid rgba(46, 229, 157, 0.2);
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-pin-pulse {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulse-dot {
+  font-size: 1.75rem;
+}
+
+.map-coords-overlay {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  font-size: 0.7rem;
+  color: #2ee59d;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.parcel-btn-green {
+  background: #2ee59d;
+  color: #051a11;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.parcel-btn-green:hover:not(:disabled) {
+  background: #25d38a;
+  box-shadow: 0 4px 15px rgba(46, 229, 157, 0.35);
+}
+
+.parcel-btn-green:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.parcel-detected-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.detected-label {
+  color: #64748b;
+}
+
+.detected-coords {
+  color: #cbd5e1;
+  font-family: monospace;
+}
+
+.parcel-gps-feedback {
+  font-size: 0.8rem;
+  color: #2ee59d;
+  background: rgba(46, 229, 157, 0.1);
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+}
+
+.parcel-photo-box {
+  width: 100%;
+  height: 120px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #080E14;
+}
+
+.photo-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  color: #64748b;
+}
+
+.photo-camera-icon {
+  font-size: 1.5rem;
+}
+
+.photo-empty-text {
+  font-size: 0.85rem;
+}
+
+.parcel-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.parcel-btn-outline {
+  display: block;
+  text-align: center;
+  background: transparent;
+  border: 1px solid #2ee59d;
+  color: #2ee59d;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.parcel-btn-outline:hover {
+  background: rgba(46, 229, 157, 0.1);
+}
+
+.parcel-footer-note {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin: 0;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.analyze-action {
+  padding: 0.95rem;
+  font-size: 1rem;
+}

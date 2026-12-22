@@ -1,15 +1,17 @@
-import type { LatLng } from "./coordinates";
+import type { LatLng } from "./coordonnees";
 
 export type ResultatPosition =
   | { ok: true; position: LatLng; precisionM: number }
   | { ok: false; raison: "refuse" | "indisponible" | "delai" };
 
 export function obtenirPosition(
-  geo: Geolocation = typeof navigator !== "undefined" ? navigator.geolocation : (undefined as unknown as Geolocation)
+  geo?: Geolocation
 ): Promise<ResultatPosition> {
+  const geoloc = geo || (typeof navigator !== "undefined" ? navigator.geolocation : undefined);
+
   return new Promise((resolve) => {
-    if (!geo) return resolve({ ok: false, raison: "indisponible" });
-    geo.getCurrentPosition(
+    if (!geoloc) return resolve({ ok: false, raison: "indisponible" });
+    geoloc.getCurrentPosition(
       (p) =>
         resolve({
           ok: true,
@@ -19,8 +21,7 @@ export function obtenirPosition(
       (err) =>
         resolve({
           ok: false,
-          raison:
-            err.code === 1 ? "refuse" : err.code === 3 ? "delai" : "indisponible",
+          raison: err.code === 1 ? "refuse" : err.code === 3 ? "delai" : "indisponible",
         }),
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
     );

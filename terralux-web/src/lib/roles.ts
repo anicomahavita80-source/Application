@@ -1,18 +1,14 @@
 export type Role = "agriculteur" | "environnement" | "etat";
 
-export const vuesParRole: Record<Role, string[]> = {
-  agriculteur: ["parcelles", "recommandations", "alertes"],
-  environnement: ["indicateurs", "foyers"],
-  etat: ["indicateurs", "foyers", "rapports"],
+const vuesParRole: Record<Role, string[]> = {
+  agriculteur: ["parcelles", "recommandations", "alertes", "parcours"],
+  environnement: ["indicateurs", "foyers", "surveillance"],
+  etat: ["indicateurs", "foyers", "rapports", "resilience"],
 };
 
-/** Sert UNIQUEMENT a l'affichage : la securite est appliquee par le backend. */
+/** 
+ * Sert UNIQUEMENT à l'affichage : la sécurité est appliquée par le backend.
+ */
 export function peutVoir(role: Role, vue: string): boolean {
-  return (vuesParRole[role] || []).includes(vue);
+  return vuesParRole[role]?.includes(vue) ?? false;
 }
-
-export const ROLES_CONFIG: { id: Role; labelFr: string; labelEn: string; labelMg: string }[] = [
-  { id: "agriculteur", labelFr: "Agriculteur", labelEn: "Farmer", labelMg: "Tantsaha" },
-  { id: "environnement", labelFr: "Environnement", labelEn: "Environment", labelMg: "Tontolo iainana" },
-  { id: "etat", labelFr: "Décideur État", labelEn: "State Official", labelMg: "Mpanapa-kevitra Fanjakana" }
-];

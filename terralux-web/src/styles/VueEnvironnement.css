@@ -1,0 +1,150 @@
+.reforestation-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  color: #ffffff;
+}
+
+.reforestation-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reforestation-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.btn-export-plan {
+  background: #2ee59d;
+  color: #051a11;
+  border: none;
+  border-radius: 20px;
+  padding: 0.6rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-export-plan:hover {
+  background: #25d38a;
+  box-shadow: 0 4px 15px rgba(46, 229, 157, 0.35);
+  transform: translateY(-1px);
+}
+
+.reforestation-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.reforestation-map-card {
+  background: #0B131C;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+}
+
+.card-section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.priority-zones-visual {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  background: #080E14;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.priority-zones-svg {
+  width: 90%;
+  height: 90%;
+}
+
+.reforestation-cards-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  justify-content: space-between;
+}
+
+.reforest-detail-card {
+  background: #111C28;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.zone-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.tree-species-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.tree-suitability-text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.reforest-check-card {
+  background: #111C28;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1.15rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.check-text {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.check-status {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #2ee59d;
+}
+
+@media (max-width: 900px) {
+  .reforestation-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,83 @@
+.alerts-container {
+  max-width: 650px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  color: #ffffff;
+}
+
+.alerts-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.alerts-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.alert-card {
+  background: #111C28;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: all 0.2s ease;
+}
+
+.alert-card.high {
+  border: 1.5px solid rgba(239, 68, 68, 0.7);
+  box-shadow: 0 4px 20px rgba(239, 68, 68, 0.1);
+}
+
+.alert-card.medium {
+  border: 1.5px solid rgba(245, 158, 11, 0.7);
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.1);
+}
+
+.alert-card.info {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.alert-badge {
+  width: fit-content;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+}
+
+.alert-badge.high {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+.alert-badge.medium {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.alert-badge.info {
+  background: rgba(46, 229, 157, 0.15);
+  color: #2ee59d;
+}
+
+.alert-card-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.alert-card-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
